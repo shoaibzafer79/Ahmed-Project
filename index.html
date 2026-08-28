@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rock Paper Scissors — Astronaut</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="astro-wrap" aria-hidden="true">
+        <!-- Simple SVG astronaut illustration -->
+        <svg class="astronaut" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0" stop-color="#A8E6FF" />
+              <stop offset="1" stop-color="#7BB8FF" />
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="96" fill="url(#g1)" opacity="0.08" />
+          <g transform="translate(30,20)">
+            <rect x="20" y="60" width="100" height="60" rx="12" fill="#fff" stroke="#e0e0e0" />
+            <circle cx="70" cy="40" r="28" fill="#0b1226" stroke="#cfe9ff" stroke-width="4" />
+            <g transform="translate(40,80)">
+              <rect x="-20" y="0" width="20" height="40" rx="6" fill="#fff" opacity="0.9" />
+              <rect x="100" y="0" width="20" height="40" rx="6" fill="#fff" opacity="0.9" />
+            </g>
+            <circle cx="110" cy="40" r="8" fill="#ffd580" opacity="0.9" />
+          </g>
+        </svg>
+      </div>
+      <h1>Rock • Paper • Scissors</h1>
+    </header>
+
+    <main class="game-area">
+      <section class="player-setup">
+        <label for="playerName">Your name:</label>
+        <input id="playerName" type="text" placeholder="Player" maxlength="18" />
+        <button id="showLeaderboardBtn" class="btn ghost">Show Leaderboard</button>
+      </section>
+
+      <section class="scoreboard">
+        <div class="score player">
+          <div class="label">You</div>
+          <div id="playerScore" class="value">0</div>
+        </div>
+        <div class="score ties">
+          <div class="label">Ties</div>
+          <div id="tieScore" class="value">0</div>
+        </div>
+        <div class="score comp">
+          <div class="label">Computer</div>
+          <div id="compScore" class="value">0</div>
+        </div>
+      </section>
+
+      <section class="choices">
+        <button class="choice" data-choice="rock" aria-label="Rock">
+          <!-- rock SVG -->
+          <svg viewBox="0 0 64 64" class="icon"><path d="M10 38 L20 20 L44 12 L54 26 L48 46 L30 58 L12 46 Z" fill="#b0a992" stroke="#7a6f5e"/></svg>
+          <span>Rock</span>
+        </button>
+
+        <button class="choice" data-choice="paper" aria-label="Paper">
+          <!-- paper SVG -->
+          <svg viewBox="0 0 64 64" class="icon"><rect x="12" y="8" width="40" height="48" rx="4" fill="#fff" stroke="#cfcfcf"/></svg>
+          <span>Paper</span>
+        </button>
+
+        <button class="choice" data-choice="scissors" aria-label="Scissors">
+          <!-- scissors SVG (more realistic) -->
+          <svg viewBox="0 0 64 64" class="icon" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="metal" x1="0" x2="1">
+                <stop offset="0" stop-color="#f7f9fb"/>
+                <stop offset="0.5" stop-color="#cbd6dd"/>
+                <stop offset="1" stop-color="#9aa7b0"/>
+              </linearGradient>
+              <radialGradient id="rim" cx="30%" cy="30%" r="60%">
+                <stop offset="0" stop-color="#fff"/>
+                <stop offset="1" stop-color="#cfd8df"/>
+              </radialGradient>
+            </defs>
+            <!-- blades -->
+            <path d="M8 12 C26 22, 36 30, 46 38" fill="none" stroke="url(#metal)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 52 C26 42, 36 34, 46 26" fill="none" stroke="url(#metal)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- blade highlights -->
+            <path d="M16 20 C28 28, 34 32, 44 38" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M16 44 C28 34, 34 32, 44 28" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-linecap="round"/>
+            <!-- pivot -->
+            <circle cx="32" cy="32" r="5" fill="url(#rim)" stroke="#6b6b6b" stroke-width="1.5"/>
+            <!-- handles -->
+            <g transform="translate(36,6)">
+              <circle cx="8" cy="12" r="10" fill="#dbe9f8" stroke="#6b6b6b" stroke-width="1.5"/>
+              <circle cx="8" cy="12" r="5.2" fill="#081426" />
+            </g>
+            <g transform="translate(36,34)">
+              <circle cx="8" cy="12" r="10" fill="#dbe9f8" stroke="#6b6b6b" stroke-width="1.5"/>
+              <circle cx="8" cy="12" r="5.2" fill="#081426" />
+            </g>
+          </svg>
+          <span>Scissors</span>
+        </button>
+      </section>
+
+      <section class="result-panel">
+        <div id="resultText" class="result-text">Make your move</div>
+        <div class="last-play">
+          <div class="last who-you">You: <span id="lastPlayer">—</span></div>
+          <div class="last who-comp">Comp: <span id="lastComp">—</span></div>
+        </div>
+      </section>
+
+      <footer class="game-footer">
+        <button id="resetBtn" class="btn">Reset Scores</button>
+      </footer>
+    </main>
+
+    <!-- Leaderboard sliding panel -->
+    <aside id="leaderboard" class="leaderboard">
+      <div class="lb-header">
+        <h2>Leaderboard</h2>
+        <button id="closeLb" class="btn ghost">Close</button>
+      </div>
+      <ol id="lbList" class="lb-list"></ol>
+      <div class="lb-foot">Top players stored locally in your browser.</div>
+    </aside>
+
+    <script src="script.js"></script>
+  </body>
+</html>
